@@ -1,0 +1,29 @@
+@model SlnGestionRH.Models.Employe
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+<div class="row g-3">
+    <div class="col-12 col-md-6">
+        <div class="form-group">
+            <label asp-for="Nom" class="form-label"></label>
+            <input asp-for="Nom" class="form-control" />
+            <span asp-validation-for="Nom" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="col-12 col-md-6">
+        <div class="form-group">
+            <label asp-for="Prenom" class="form-label"></label>
+            <input asp-for="Prenom" class="form-control" />
+            <span asp-validation-for="Prenom" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="form-group">
+            <label asp-for="Poste" class="form-label"></label>
+            <input asp-for="Poste" class="form-control" />
+            <span asp-validation-for="Poste" class="text-danger small"></span>
+        </div>
+    </div>
+</div>
+
+

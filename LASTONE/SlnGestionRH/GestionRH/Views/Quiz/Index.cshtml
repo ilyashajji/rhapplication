@@ -1,0 +1,237 @@
+@model SlnGestionRH.ViewModels.QuizViewModel
+
+@{
+    ViewData["Title"] = "QCM Technique Multi-langages";
+}
+
+<div class="container py-4">
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <h2 class="fw-bold">QCM Technique Multi-langages</h2>
+            <p class="text-muted mb-1">
+                40 questions aléatoires sur C#, C++, Java et JavaScript.
+            </p>
+            <p class="text-muted mb-0">
+                Toutes les questions doivent être répondues avant l’envoi.
+            </p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <span class="badge bg-primary me-1">C#</span>
+            <span class="badge bg-success me-1">C++</span>
+            <span class="badge bg-warning text-dark me-1">Java</span>
+            <span class="badge bg-info text-dark">JavaScript</span>
+        </div>
+    </div>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @ViewBag.Message
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="Submit" asp-controller="Quiz" method="post" id="quizForm">
+        @Html.AntiForgeryToken()
+
+        <div class="card mb-3">
+            <div class="card-body row g-3 align-items-center">
+                <div class="col-sm-8">
+                    <label asp-for="SelectedEmployeId" class="form-label fw-semibold"></label>
+                    <select asp-for="SelectedEmployeId" asp-items="Model.Employes" class="form-select" id="employeSelect">
+                        <option value="">-- Sélectionner un employé --</option>
+                    </select>
+                    <span asp-validation-for="SelectedEmployeId" class="text-danger"></span>
+                </div>
+                <div class="col-sm-4 text-sm-end">
+                    <span class="badge bg-secondary">
+                        Questions : @Model.Questions.Count
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        @for (int i = 0; i < Model.Questions.Count; i++)
+        {
+            var q = Model.Questions[i];
+            var indexDisplay = i + 1;
+            string languageBadgeClass = q.Language switch
+            {
+                "C#" => "bg-primary",
+                "C++" => "bg-success",
+                "Java" => "bg-warning text-dark",
+                "JavaScript" => "bg-info text-dark",
+                _ => "bg-secondary"
+            };
+
+            <div class="card mb-3 shadow-sm question-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <span class="badge bg-light text-muted me-2">
+                                Question @indexDisplay / @Model.Questions.Count
+                            </span>
+                            <span class="badge @languageBadgeClass">
+                                @q.Language
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="fw-semibold">@q.Text</p>
+
+                    <input type="hidden" asp-for="Questions[i].QuestionId" />
+                    <input type="hidden" asp-for="Questions[i].Language" />
+
+                    <div class="list-group">
+                        @for (int j = 0; j < q.Answers.Count; j++)
+                        {
+                            var opt = q.Answers[j];
+                            var radioId = $"q{i}_opt_{opt.Code}";
+                            <label class="list-group-item list-group-item-action d-flex align-items-center">
+                                <input type="radio"
+                                       class="form-check-input me-2 answer-radio"
+                                       id="@radioId"
+                                       name="Questions[@i].SelectedAnswer"
+                                       value="@opt.Code" />
+                                <span class="badge bg-outline-secondary border me-2">@opt.Code</span>
+                                <span>@opt.Text</span>
+                            </label>
+                        }
+                    </div>
+
+                    <span asp-validation-for="Questions[i].SelectedAnswer" class="text-danger small"></span>
+                </div>
+            </div>
+        }
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="text-muted small" id="progressText">
+                0 / @Model.Questions.Count questions répondues
+            </div>
+            <button type="submit" class="btn btn-lg btn-primary" id="submitBtn" disabled>
+                Envoyer au moteur IA
+            </button>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    </form>
+
+    @if (Model.WebhookResult != null)
+    {
+        <hr />
+        <div class="card mt-4 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h4 class="card-title mb-0">Résultat de l'analyse</h4>
+                    <span class="badge @(Model.WebhookResult.Status == "success" ? "bg-success" : "bg-warning")">
+                        @Model.WebhookResult.Status
+                    </span>
+                </div>
+                
+                <div class="mb-3">
+                    <p class="mb-1"><strong>Utilisateur :</strong> @Model.WebhookResult.UserName</p>
+                    @if (Model.WebhookResult.Timestamp.HasValue)
+                    {
+                        <p class="mb-1 text-muted small">
+                            <strong>Date :</strong> @Model.WebhookResult.Timestamp.Value.ToString("dd/MM/yyyy HH:mm:ss")
+                        </p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.WebhookResult.Message))
+                    {
+                        <p class="mb-0"><strong>Message :</strong> @Model.WebhookResult.Message</p>
+                    }
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.WebhookResult.AiRecommendations))
+                {
+                    <div class="mt-4">
+                        <h5 class="mb-3">Recommandations IA</h5>
+                        <div class="bg-light p-4 rounded border" id="recommendationsContent" style="display: none;">
+                            @Model.WebhookResult.AiRecommendations
+                        </div>
+                        <div id="recommendationsRendered"></div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.WebhookResponse))
+    {
+        <hr />
+        <div class="card mt-4">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Réponse du webhook n8n (raw)</h4>
+                <div class="bg-light p-3 rounded">
+                    <pre class="mb-0" style="white-space: pre-wrap; word-wrap: break-word;">@Model.WebhookResponse</pre>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <!-- Markdown parser for rendering recommendations -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        (function () {
+            const totalQuestions = @Model.Questions.Count;
+            const submitBtn = document.getElementById('submitBtn');
+            const progressText = document.getElementById('progressText');
+
+            const radios = document.querySelectorAll('.answer-radio');
+            const employeSelect = document.getElementById('employeSelect');
+
+            function updateProgress() {
+                const answered = new Set();
+                radios.forEach(r => {
+                    if (r.checked) {
+                        const nameMatch = r.name.match(/Questions\[(\d+)\]/);
+                        if (nameMatch) {
+                            answered.add(nameMatch[1]);
+                        }
+                    }
+                });
+                const answeredCount = answered.size;
+                if (progressText) {
+                    progressText.textContent = answeredCount + " / " + totalQuestions + " questions répondues";
+                }
+                
+                const hasEmploye = employeSelect && employeSelect.value !== "";
+                
+                if (submitBtn) {
+                    submitBtn.disabled = (answeredCount !== totalQuestions) || !hasEmploye;
+                }
+            }
+
+            radios.forEach(r => {
+                r.addEventListener('change', updateProgress);
+            });
+            
+            if (employeSelect) {
+                employeSelect.addEventListener('change', updateProgress);
+            }
+
+            updateProgress();
+
+            // Render markdown recommendations if present
+            const recommendationsContent = document.getElementById('recommendationsContent');
+            const recommendationsRendered = document.getElementById('recommendationsRendered');
+            if (recommendationsContent && recommendationsRendered && typeof marked !== 'undefined') {
+                const markdownText = recommendationsContent.textContent || recommendationsContent.innerText;
+                if (markdownText) {
+                    recommendationsRendered.innerHTML = marked.parse(markdownText);
+                    recommendationsRendered.className = 'bg-light p-4 rounded border';
+                }
+            } else if (recommendationsContent && typeof marked === 'undefined') {
+                // Fallback: show raw markdown if marked.js failed to load
+                recommendationsContent.style.display = 'block';
+                recommendationsContent.style.whiteSpace = 'pre-wrap';
+            }
+        })();
+    </script>
+}
+
+

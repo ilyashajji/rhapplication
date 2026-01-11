@@ -1,0 +1,33 @@
+@model SlnGestionRH.Models.FeedbackIA
+
+@{
+    ViewData["Title"] = "Supprimer le feedback IA";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Êtes-vous sûr de vouloir supprimer ce feedback IA ?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Évaluation
+        </dt>
+        <dd class="col-sm-10">
+            Évaluation #@Html.DisplayFor(model => model.EvaluationId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Resume)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Resume)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+    </form>
+</div>
+

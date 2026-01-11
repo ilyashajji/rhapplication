@@ -1,0 +1,44 @@
+@model SlnGestionRH.Models.FeedbackIA
+
+@{
+    ViewData["Title"] = "Modifier le feedback IA";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group mb-3">
+                <label asp-for="EvaluationId" class="form-label"></label>
+                <select asp-for="EvaluationId" class="form-control" asp-items="ViewBag.EvaluationId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Resume" class="form-label"></label>
+                <textarea asp-for="Resume" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Resume" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Suggestions" class="form-label"></label>
+                <textarea asp-for="Suggestions" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="Suggestions" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="DateGeneration" class="form-label"></label>
+                <input asp-for="DateGeneration" class="form-control" type="datetime-local" />
+                <span asp-validation-for="DateGeneration" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

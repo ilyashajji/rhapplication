@@ -1,0 +1,52 @@
+@model SlnGestionRH.Models.Evaluation
+
+@{
+    ViewData["Title"] = "Modifier l'évaluation";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group mb-3">
+                <label asp-for="Date" class="form-label"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmployeId" class="form-label"></label>
+                <select asp-for="EmployeId" class="form-control" asp-items="ViewBag.EmployeId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="CompetenceId" class="form-label"></label>
+                <select asp-for="CompetenceId" class="form-control" asp-items="ViewBag.CompetenceId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="ManagerId" class="form-label"></label>
+                <select asp-for="ManagerId" class="form-control" asp-items="ViewBag.ManagerId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Resultat" class="form-label"></label>
+                <input asp-for="Resultat" class="form-control" type="number" min="0" max="10" />
+                <span asp-validation-for="Resultat" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Commentaire" class="form-label"></label>
+                <textarea asp-for="Commentaire" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Commentaire" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

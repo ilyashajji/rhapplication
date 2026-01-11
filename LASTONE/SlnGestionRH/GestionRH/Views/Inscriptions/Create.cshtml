@@ -1,0 +1,42 @@
+@model SlnGestionRH.Models.Inscription
+
+@{
+    ViewData["Title"] = "Créer une inscription";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="EmployeId" class="form-label"></label>
+                <select asp-for="EmployeId" class="form-control" asp-items="ViewBag.EmployeId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FormationId" class="form-label"></label>
+                <select asp-for="FormationId" class="form-control" asp-items="ViewBag.FormationId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Statut" class="form-label"></label>
+                <select asp-for="Statut" class="form-control">
+                    <option value="EnCours">En Cours</option>
+                    <option value="Terminee">Terminée</option>
+                    <option value="Annulee">Annulée</option>
+                </select>
+                <span asp-validation-for="Statut" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Créer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

@@ -1,0 +1,39 @@
+@model SlnGestionRH.Models.Evaluation
+
+@{
+    ViewData["Title"] = "Supprimer l'évaluation";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Êtes-vous sûr de vouloir supprimer cette évaluation ?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Employé
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Employe.Nom) @Html.DisplayFor(model => model.Employe.Prenom)
+        </dd>
+        <dt class="col-sm-2">
+            Compétence
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Competence.Nom)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Resultat)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Resultat)/10
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+    </form>
+</div>
+

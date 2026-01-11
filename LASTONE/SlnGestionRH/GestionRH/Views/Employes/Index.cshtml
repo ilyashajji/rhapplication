@@ -1,0 +1,101 @@
+@model IEnumerable<SlnGestionRH.Models.Employe>
+
+@{
+    ViewData["Title"] = "Employés";
+    ViewData["Subtitle"] = "Gérez les collaborateurs de l'entreprise";
+}
+
+@section PageActions {
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-person-plus-fill me-1"></i>
+        Nouvel employé
+    </a>
+}
+
+<div class="card">
+    <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+        <div>
+            <h2 class="h6 mb-0">Liste des employés</h2>
+            <p class="text-muted small mb-0">Visualisez, modifiez ou supprimez les collaborateurs.</p>
+        </div>
+        <form class="d-flex gap-2" method="get" asp-action="Index">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white border-end-0">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text"
+                       name="search"
+                       class="form-control border-start-0"
+                       placeholder="Rechercher (nom, prénom, poste)…"
+                       value="@Context.Request.Query["search"]" />
+            </div>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state m-3">
+                <div class="empty-state-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+                <h3 class="empty-state-title">Aucun employé pour le moment</h3>
+                <p class="empty-state-text">
+                    Commencez par créer votre premier employé pour alimenter le tableau de bord RH.
+                </p>
+                <a asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="bi bi-person-plus-fill me-1"></i>
+                    Créer un employé
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Nom)</th>
+                            <th>@Html.DisplayNameFor(model => model.Prenom)</th>
+                            <th>@Html.DisplayNameFor(model => model.Poste)</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.Nom)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Prenom)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Poste)</td>
+                                <td class="text-end">
+                                    <div class="table-actions justify-content-end">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">
+                                            <i class="bi bi-eye"></i>
+                                            <span class="d-none d-md-inline ms-1">Détails</span>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-pencil"></i>
+                                            <span class="d-none d-md-inline ms-1">Modifier</span>
+                                        </a>
+                                        <form asp-action="Delete"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              class="d-inline"
+                                              data-modal-confirm="true"
+                                              data-modal-title="Supprimer l'employé"
+                                              data-modal-message="Êtes-vous sûr de vouloir supprimer cet employé ? Cette action est irréversible.">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-trash"></i>
+                                                <span class="d-none d-md-inline ms-1">Supprimer</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,1358 @@
+\documentclass[12pt,a4paper]{report}
+
+% ========================
+% PACKAGES
+% ========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+% ========================
+% PAGE SETUP
+% ========================
+\geometry{margin=2.5cm}
+\onehalfspacing
+\pagestyle{fancy}
+
+% ========================
+% COLORS (STYLE ÉLÉGANT)
+% ========================
+\definecolor{mainblue}{RGB}{25,45,85}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{darkgray}{RGB}{90,90,90}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codepurple}{RGB}{128,0,128}
+
+% ========================
+% HEADER & FOOTER
+% ========================
+\fancyhf{}
+\fancyhead[L]{\textcolor{darkgray}{Rapport d'analyse --- GestionRH}}
+\fancyhead[R]{\textcolor{darkgray}{\thepage}}
+\fancyfoot[C]{\textcolor{darkgray}{HAJJI ILYAS -- OKBA ZINEB | G12 4IIR}}
+
+% ========================
+% CODE STYLE
+% ========================
+\lstset{
+  backgroundcolor=\color{lightgray},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  keywordstyle=\color{mainblue}\bfseries,
+  commentstyle=\color{codegreen},
+  stringstyle=\color{codepurple},
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{darkgray},
+  tabsize=2
+}
+
+% ========================
+% TITLE FORMATTING
+% ========================
+\titleformat{\chapter}
+{\color{mainblue}\Huge\bfseries}
+{\thechapter}
+{20pt}
+{}
+
+\titleformat{\section}
+{\color{mainblue}\Large\bfseries}
+{\thesection}
+{15pt}
+{}
+
+\titleformat{\subsection}
+{\large\bfseries}
+{\thesubsection}
+{10pt}
+{}
+
+% ========================
+% DOCUMENT
+% ========================
+\begin{document}
+
+% ========================
+% PAGE DE GARDE ÉLÉGANTE
+% ========================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    
+    {\large\textbf{Rapport de Projet Informatique}}\\[1cm]
+    
+    \rule{\textwidth}{0.5pt}\\[0.4cm]
+    {\Huge\bfseries\color{mainblue} Rapport d'Analyse Détaillé}\\[0.3cm]
+    {\Large Projet Gestion des Ressources Humaines}\\[0.2cm]
+    {\large Application Web ASP.NET Core MVC avec IA}\\
+    \rule{\textwidth}{0.5pt}
+    
+    \vspace{1.5cm}
+    
+    \begin{flushleft}
+        \textbf{Réalisé par :}\\
+        \textbf{HAJJI ILYAS}\\
+        \textbf{OKBA ZINEB}\\
+        Groupe : \textbf{G12 4IIR}
+    \end{flushleft}
+    
+    \vspace{0.8cm}
+    
+    \begin{flushleft}
+        \textbf{Date d'analyse} : 23 Décembre 2025\\
+        \textbf{Framework} : .NET 9.0 / ASP.NET Core MVC\\
+        \textbf{Entity Framework Core} : 9.0.11\\
+        \textbf{Base de données} : SQL Server LocalDB\\
+        \textbf{Authentification} : ASP.NET Identity
+    \end{flushleft}
+    
+    \vfill
+    
+    {\large École Marocaine des Sciences de l'Ingénieur (EMSI)}\\
+    {\large Année Universitaire 2024 -- 2025}
+\end{titlepage}
+
+% ========================
+% REMERCIEMENTS
+% ========================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous tenons à exprimer notre profonde gratitude à toutes les personnes qui ont contribué à la réalisation de ce projet.
+
+\vspace{0.5cm}
+
+En premier lieu, nous remercions vivement \textbf{notre professeur de .NET et ASP.NET Core} pour son accompagnement et ses conseils avisés tout au long de ce projet. Ses enseignements sur les technologies Microsoft, l'architecture MVC, Entity Framework Core et les bonnes pratiques de développement nous ont permis de construire une application robuste et professionnelle.
+
+\vspace{0.3cm}
+
+Nous exprimons également notre reconnaissance à \textbf{l'École Marocaine des Sciences de l'Ingénieur (EMSI)} pour la qualité de la formation dispensée et les ressources mises à notre disposition. L'environnement d'apprentissage offert par l'EMSI nous a permis d'acquérir les compétences techniques et méthodologiques nécessaires pour mener à bien ce projet ambitieux.
+
+\vspace{0.3cm}
+
+Nos remerciements s'adressent aussi à l'ensemble du corps enseignant du département informatique pour leur soutien constant et leur expertise qui ont enrichi notre parcours académique.
+
+\vspace{0.3cm}
+
+Enfin, nous remercions tous ceux qui, de près ou de loin, ont contribué à la réussite de ce projet, notamment nos collègues de la promotion G12 4IIR pour leurs retours constructifs et leur esprit d'entraide.
+
+\vfill
+
+\begin{flushright}
+\textit{HAJJI ILYAS \& OKBA ZINEB}\\
+\textit{Décembre 2025}
+\end{flushright}
+
+\tableofcontents
+\newpage
+
+% ========================
+% EXECUTIVE SUMMARY
+% ========================
+\chapter{Résumé Exécutif}
+
+Le projet \textbf{GestionRH} est une application web ASP.NET Core MVC moderne et complète dédiée à la gestion des ressources humaines. Cette application intègre des fonctionnalités avancées de gestion des employés, des formations, des évaluations, ainsi qu'un système innovant de quiz technique avec analyse par intelligence artificielle.
+
+\section{Contexte du Projet}
+
+Dans le cadre de notre formation à l'EMSI en 4ème année d'ingénierie informatique, nous avons développé cette application pour répondre aux besoins de digitalisation des processus RH. Le projet s'inscrit dans une démarche d'apprentissage des technologies .NET modernes et de mise en pratique des concepts de génie logiciel.
+
+\section{Objectifs}
+
+\begin{itemize}[label=--]
+    \item Créer un système complet de gestion des ressources humaines
+    \item Implémenter une architecture MVC respectant les bonnes pratiques
+    \item Intégrer un système d'authentification sécurisé
+    \item Développer un système de quiz intelligent pour évaluer les compétences techniques
+    \item Utiliser Entity Framework Core pour la persistance des données
+    \item Mettre en place un système de migration de base de données
+\end{itemize}
+
+\section{Points Forts}
+
+\begin{itemize}[label=$\checkmark$]
+    \item Architecture MVC bien structurée avec séparation claire des responsabilités
+    \item Authentification et autorisation via ASP.NET Identity
+    \item Base de données relationnelle normalisée (3NF)
+    \item Système de quiz intelligent avec banque de 40 questions (C\#, Java, C++, JavaScript)
+    \item Intégration webhook n8n pour l'automatisation et les recommandations IA
+    \item Couche de services avec interfaces (Repository Pattern)
+    \item Migrations Entity Framework Core fonctionnelles
+    \item Système de seeding automatique des données
+    \item Interface utilisateur responsive avec Bootstrap 5
+    \item Gestion asynchrone des opérations (async/await)
+\end{itemize}
+
+\section{Technologies Utilisées}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Catégorie} & \textbf{Technologie} \\
+\hline
+Framework Backend & ASP.NET Core 9.0 MVC \\
+Langage & C\# 12 \\
+ORM & Entity Framework Core 9.0.11 \\
+Base de données & SQL Server LocalDB \\
+Authentification & ASP.NET Identity 9.0.11 \\
+Frontend & Razor Pages, Bootstrap 5 \\
+JavaScript & jQuery, Vanilla JS, Marked.js \\
+Architecture & MVC, Repository Pattern \\
+\hline
+\end{tabular}
+\caption{Technologies du projet GestionRH}
+\end{table}
+
+% ========================
+% ARCHITECTURE
+% ========================
+\chapter{Architecture du Projet}
+
+\section{Structure Générale}
+
+Le projet respecte rigoureusement le modèle MVC (Model-View-Controller) avec une séparation claire des responsabilités :
+
+\begin{lstlisting}[language=bash, frame=single, caption=Arborescence du projet]
+GestionRH/
+├── Controllers/        (11 contrôleurs)
+│   ├── AccountController.cs
+│   ├── EmployesController.cs
+│   ├── FormationsController.cs
+│   ├── EvaluationsController.cs
+│   ├── QuizController.cs (289 lignes)
+│   └── ...
+├── Data/
+│   ├── ApplicationDbContext.cs
+│   └── DbSeeder.cs
+├── Migrations/         (5 fichiers)
+├── Models/            (18 modèles)
+├── Services/          (20 fichiers)
+├── ViewModels/        (3 ViewModels)
+├── Views/             (52+ vues Razor)
+├── wwwroot/           (assets statiques)
+└── Program.cs         (point d'entrée)
+\end{lstlisting}
+
+\section{Couche Modèle (Models)}
+
+La couche modèle contient 18 classes représentant les entités métier :
+
+\begin{itemize}
+    \item \texttt{Employe} : Représente un employé
+    \item \texttt{Manager} : Représente un manager
+    \item \texttt{Competence} : Compétences requises
+    \item \texttt{Formateur} : Formateurs internes/externes
+    \item \texttt{Formation} : Sessions de formation
+    \item \texttt{Inscription} : Inscriptions employé-formation
+    \item \texttt{Evaluation} : Évaluations des employés
+    \item \texttt{FeedbackIA} : Retours générés par IA
+    \item \texttt{ApplicationUser} : Utilisateurs système (Identity)
+    \item Classes Quiz : \texttt{Question}, \texttt{AnswerOption}, etc.
+\end{itemize}
+
+\section{Couche Contrôleur (Controllers)}
+
+Les 11 contrôleurs gèrent les requêtes HTTP et orchestrent la logique métier :
+
+\begin{itemize}
+    \item \texttt{EmployesController} : CRUD employés
+    \item \texttt{FormationsController} : CRUD formations
+    \item \texttt{EvaluationsController} : Gestion des évaluations
+    \item \texttt{QuizController} : Système de quiz (289 lignes)
+    \item \texttt{AccountController} : Authentification
+    \item Et 6 autres contrôleurs...
+\end{itemize}
+
+\section{Couche Vue (Views)}
+
+Plus de 52 vues Razor organisées par fonctionnalité :
+
+\begin{itemize}
+    \item \texttt{Views/Employes/} : 6 vues (Index, Create, Edit, Details, Delete)
+    \item \texttt{Views/Formations/} : 5 vues
+    \item \texttt{Views/Quiz/} : Interface de quiz (238 lignes)
+    \item \texttt{Views/Shared/} : Layout et vues partielles
+\end{itemize}
+
+\section{Couche Service}
+
+Architecture en couches avec le pattern Repository :
+
+\begin{itemize}
+    \item 9 interfaces (IEmployeService, IFormationService, etc.)
+    \item 9 implémentations concrètes
+    \item Injection de dépendances dans \texttt{Program.cs}
+    \item Séparation de la logique métier et de l'accès aux données
+\end{itemize}
+
+% ========================
+% DATA MODEL
+% ========================
+\chapter{Modèle de Données}
+
+\section{Diagramme Entité-Relation}
+
+Le modèle de données comprend 9 entités principales avec des relations bien définies.
+
+\subsection{Entité Employe}
+
+\begin{lstlisting}[language=C, caption=Modèle Employe.cs]
+public class Employe
+{
+    public int Id { get; set; }
+    
+    [Required]
+    [MaxLength(100)]
+    public string Nom { get; set; }
+    
+    [Required]
+    [MaxLength(100)]
+    public string Prenom { get; set; }
+    
+    [Required]
+    [MaxLength(150)]
+    public string Poste { get; set; }
+    
+    // Relations
+    public ICollection<Inscription> Inscriptions { get; set; }
+    public ICollection<Evaluation> Evaluations { get; set; }
+}
+\end{lstlisting}
+
+\subsection{Entité Evaluation}
+
+\begin{lstlisting}[language=C, caption=Modèle Evaluation.cs (extrait)]
+public class Evaluation
+{
+    public int Id { get; set; }
+    public DateTime Date { get; set; }
+    public int Resultat { get; set; }
+    
+    [MaxLength(1000)]
+    public string? Commentaire { get; set; }
+    
+    [MaxLength(200)]
+    public string? QuizTitle { get; set; } // Pour quiz auto
+    
+    // Clés étrangères
+    public int EmployeId { get; set; }
+    public int? ManagerId { get; set; } // Nullable pour quiz
+    public int? CompetenceId { get; set; } // Nullable pour quiz
+    
+    // Navigation properties
+    public Employe Employe { get; set; }
+    public Manager? Manager { get; set; }
+    public Competence? Competence { get; set; }
+    public FeedbackIA? FeedbackIA { get; set; }
+}
+\end{lstlisting}
+
+\section{Relations entre Entités}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Relation} & \textbf{Type} & \textbf{Description} \\
+\hline
+Employe -- Inscription & 1:N & Un employé peut avoir plusieurs inscriptions \\
+Formation -- Inscription & 1:N & Une formation peut avoir plusieurs inscrits \\
+Employe -- Evaluation & 1:N & Un employé peut avoir plusieurs évaluations \\
+Manager -- Evaluation & 1:N & Un manager peut faire plusieurs évaluations \\
+Competence -- Formation & 1:N & Une compétence peut avoir plusieurs formations \\
+Formateur -- Formation & 1:N & Un formateur peut animer plusieurs formations \\
+Evaluation -- FeedbackIA & 1:1 & Une évaluation peut avoir un feedback IA \\
+\hline
+\end{tabular}
+\caption{Relations entre entités}
+\end{table}
+
+\section{Contraintes d'Intégrité}
+
+\begin{itemize}
+    \item \textbf{Clés primaires} : Tous les modèles ont un \texttt{Id} auto-incrémenté
+    \item \textbf{Clés étrangères} : Relations configurées avec \texttt{OnDelete(Restrict)}
+    \item \textbf{Validations} : \texttt{[Required]}, \texttt{[MaxLength]}, etc.
+    \item \textbf{Unicité} : Email unique pour \texttt{ApplicationUser}
+    \item \textbf{Nullable} : \texttt{ManagerId} et \texttt{CompetenceId} nullable dans \texttt{Evaluation}
+\end{itemize}
+
+% ========================
+% MIGRATIONS
+% ========================
+\chapter{Migrations Entity Framework Core}
+
+\section{Vue d'ensemble des Migrations}
+
+Le projet utilise Entity Framework Core Code-First pour la gestion de la base de données. Deux migrations principales ont été créées :
+
+\begin{enumerate}
+    \item \textbf{InitialCreate} (13 Décembre 2025) : Création initiale de toutes les tables
+    \item \textbf{UpdateEvaluationForQuiz} (23 Décembre 2025) : Adaptation pour le système de quiz
+\end{enumerate}
+
+\section{Migration 1 : InitialCreate}
+
+\subsection{Description}
+
+Cette migration crée l'intégralité du schéma de base de données avec :
+
+\begin{itemize}
+    \item 8 tables métier (Employes, Managers, Competences, Formateurs, Formations, Inscriptions, Evaluations, FeedbackIAs)
+    \item 6 tables ASP.NET Identity (AspNetUsers, AspNetRoles, etc.)
+    \item Toutes les relations et contraintes
+    \item Index pour optimiser les performances
+\end{itemize}
+
+\subsection{Tables créées}
+
+\begin{lstlisting}[language=SQL, caption=Extrait de la migration InitialCreate]
+// Création table Employes
+migrationBuilder.CreateTable(
+    name: "Employes",
+    columns: table => new
+    {
+        Id = table.Column<int>(type: "int", nullable: false)
+            .Annotation("SqlServer:Identity", "1, 1"),
+        Nom = table.Column<string>(type: "nvarchar(100)", 
+              maxLength: 100, nullable: false),
+        Prenom = table.Column<string>(type: "nvarchar(100)", 
+                maxLength: 100, nullable: false),
+        Poste = table.Column<string>(type: "nvarchar(150)", 
+               maxLength: 150, nullable: false)
+    },
+    constraints: table =>
+    {
+        table.PrimaryKey("PK_Employes", x => x.Id);
+    });
+
+// Création table Evaluations
+migrationBuilder.CreateTable(
+    name: "Evaluations",
+    columns: table => new
+    {
+        Id = table.Column<int>(type: "int", nullable: false)
+            .Annotation("SqlServer:Identity", "1, 1"),
+        Date = table.Column<DateTime>(type: "datetime2", 
+               nullable: false),
+        Resultat = table.Column<int>(type: "int", 
+                   nullable: false),
+        Commentaire = table.Column<string>(type: "nvarchar(1000)", 
+                      maxLength: 1000, nullable: true),
+        ManagerId = table.Column<int>(type: "int", nullable: false),
+        CompetenceId = table.Column<int>(type: "int", nullable: false),
+        EmployeId = table.Column<int>(type: "int", nullable: false)
+    },
+    constraints: table =>
+    {
+        table.PrimaryKey("PK_Evaluations", x => x.Id);
+        table.ForeignKey(
+            name: "FK_Evaluations_Employes_EmployeId",
+            column: x => x.EmployeId,
+            principalTable: "Employes",
+            principalColumn: "Id",
+            onDelete: ReferentialAction.Restrict);
+        // ... autres FK
+    });
+\end{lstlisting}
+
+\section{Migration 2 : UpdateEvaluationForQuiz}
+
+\subsection{Problématique}
+
+Lors de l'implémentation du système de quiz automatique, nous avons rencontré un problème : les évaluations générées par le quiz n'ont pas de manager ni de compétence spécifique, car elles sont créées automatiquement.
+
+\subsection{Solution}
+
+Nous avons modifié la table \texttt{Evaluations} pour :
+
+\begin{itemize}
+    \item Rendre \texttt{ManagerId} nullable (\texttt{int?})
+    \item Rendre \texttt{CompetenceId} nullable (\texttt{int?})
+    \item Ajouter une colonne \texttt{QuizTitle} (string, 200 chars)
+\end{itemize}
+
+\begin{lstlisting}[language=C, caption=Migration UpdateEvaluationForQuiz.cs]
+protected override void Up(MigrationBuilder migrationBuilder)
+{
+    // Rendre ManagerId nullable
+    migrationBuilder.AlterColumn<int>(
+        name: "ManagerId",
+        table: "Evaluations",
+        type: "int",
+        nullable: true,
+        oldClrType: typeof(int),
+        oldType: "int");
+
+    // Rendre CompetenceId nullable
+    migrationBuilder.AlterColumn<int>(
+        name: "CompetenceId",
+        table: "Evaluations",
+        type: "int",
+        nullable: true,
+        oldClrType: typeof(int),
+        oldType: "int");
+
+    // Ajouter QuizTitle
+    migrationBuilder.AddColumn<string>(
+        name: "QuizTitle",
+        table: "Evaluations",
+        type: "nvarchar(200)",
+        maxLength: 200,
+        nullable: true);
+}
+\end{lstlisting}
+
+\subsection{Rollback (Down)}
+
+La migration inclut une méthode \texttt{Down} pour revenir en arrière :
+
+\begin{lstlisting}[language=C, caption=Méthode Down]
+protected override void Down(MigrationBuilder migrationBuilder)
+{
+    migrationBuilder.DropColumn(
+        name: "QuizTitle",
+        table: "Evaluations");
+
+    migrationBuilder.AlterColumn<int>(
+        name: "ManagerId",
+        table: "Evaluations",
+        type: "int",
+        nullable: false,
+        defaultValue: 0,
+        oldClrType: typeof(int),
+        oldType: "int",
+        oldNullable: true);
+
+    // ... même chose pour CompetenceId
+}
+\end{lstlisting}
+
+\section{Exécution des Migrations}
+
+\subsection{Migration Automatique}
+
+Dans \texttt{Program.cs}, les migrations sont appliquées automatiquement au démarrage :
+
+\begin{lstlisting}[language=C, caption=Application automatique des migrations]
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services
+            .GetRequiredService<ApplicationDbContext>();
+        var userManager = services
+            .GetRequiredService<UserManager<ApplicationUser>>();
+        
+        // Appliquer les migrations en attente
+        if (context.Database.GetPendingMigrations().Any())
+        {
+            context.Database.Migrate();
+        }
+        
+        // Seeding des données
+        await DbSeeder.SeedAsync(context, userManager);
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Erreur lors du seeding.");
+    }
+}
+\end{lstlisting}
+
+\subsection{Commandes CLI}
+
+Pour manipuler les migrations manuellement :
+
+\begin{lstlisting}[language=bash, caption=Commandes EF Core CLI]
+# Créer une nouvelle migration
+dotnet ef migrations add NomDeLaMigration
+
+# Appliquer les migrations
+dotnet ef database update
+
+# Revenir à une migration précédente
+dotnet ef database update NomDeLaMigration
+
+# Supprimer la dernière migration
+dotnet ef migrations remove
+
+# Supprimer la base de données
+dotnet ef database drop
+\end{lstlisting}
+
+% ========================
+% PROBLÈMES RENCONTRÉS
+% ========================
+\chapter{Problèmes Rencontrés et Solutions}
+
+Au cours du développement de ce projet, nous avons rencontré plusieurs défis techniques que nous avons su résoudre. Cette section documente ces problèmes et les solutions apportées.
+
+\section{Problème 1 : Incompatibilité du Modèle Evaluation avec le Quiz}
+
+\subsection{Description du Problème}
+
+Lors de l'implémentation du système de quiz automatique, nous avons tenté d'enregistrer les résultats dans la table \texttt{Evaluations}. Cependant, le modèle initial exigeait que chaque évaluation soit associée à un manager (\texttt{ManagerId}) et une compétence (\texttt{CompetenceId}), tous deux non-nullables.
+
+Le quiz automatique ne nécessite pas ces informations car :
+\begin{itemize}
+    \item Il n'y a pas de manager impliqué (évaluation automatisée)
+    \item Les questions couvrent plusieurs compétences
+\end{itemize}
+
+\textbf{Erreur rencontrée :}
+\begin{verbatim}
+SqlException: Cannot insert NULL value into column 'ManagerId'
+\end{verbatim}
+
+\subsection{Solution Appliquée}
+
+Création de la migration \texttt{UpdateEvaluationForQuiz} pour :
+\begin{enumerate}
+    \item Rendre \texttt{ManagerId} et \texttt{CompetenceId} nullables
+    \item Ajouter \texttt{QuizTitle} pour identifier les évaluations de quiz
+\end{enumerate}
+
+\textbf{Code de sauvegarde du résultat de quiz :}
+
+\begin{lstlisting}[language=C, caption=QuizController.cs - Sauvegarde résultat]
+if (model.SelectedEmployeId.HasValue)
+{
+    var evaluation = new Evaluation
+    {
+        EmployeId = model.SelectedEmployeId.Value,
+        Date = DateTime.Now,
+        Resultat = (int)result.TotalPercentage,
+        QuizTitle = "Quiz General",
+        ManagerId = null, // Pas de manager pour quiz auto
+        CompetenceId = null // Multiple compétences
+    };
+    _context.Evaluations.Add(evaluation);
+    await _context.SaveChangesAsync(cancellationToken);
+}
+\end{lstlisting}
+
+\section{Problème 2 : Styles CSS Non Chargés}
+
+\subsection{Description du Problème}
+
+Lors de l'exécution initiale de l'application, les fichiers CSS et JavaScript (Bootstrap, jQuery) ne se chargeaient pas, résultant en une interface sans style.
+
+\textbf{Erreur dans la console :}
+\begin{verbatim}
+404 Not Found - /css/site.css
+404 Not Found - /lib/bootstrap/dist/css/bootstrap.min.css
+\end{verbatim}
+
+\subsection{Cause}
+
+Le middleware \texttt{UseStaticFiles()} n'était pas correctement configuré dans \texttt{Program.cs}.
+
+\subsection{Solution}
+
+Ajout du middleware dans le bon ordre dans \texttt{Program.cs} :
+
+\begin{lstlisting}[language=C, caption=Configuration des fichiers statiques]
+app.UseHttpsRedirection();
+app.UseStaticFiles(); // CRUCIAL : avant UseRouting()
+
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+\end{lstlisting}
+
+\section{Problème 3 : Validation Quiz Côté Client}
+
+\subsection{Description du Problème}
+
+Initialement, le quiz pouvait être soumis même si toutes les questions n'étaient pas répondues, car il n'y avait pas de validation côté client.
+
+\subsection{Solution}
+
+Implémentation d'un système de validation JavaScript :
+
+\begin{lstlisting}[language=JavaScript, caption=quiz-validation.js]
+$(document).ready(function() {
+    const totalQuestions = $('.question-item').length;
+    
+    function updateProgress() {
+        const answeredCount = $('input[type="radio"]:checked').length;
+        $('#progress-text').text(
+            `${answeredCount} / ${totalQuestions} répondues`
+        );
+        
+        // Activer/désactiver le bouton submit
+        if (answeredCount === totalQuestions) {
+            $('#submit-quiz').prop('disabled', false);
+        } else {
+            $('#submit-quiz').prop('disabled', true);
+        }
+    }
+    
+    $('input[type="radio"]').on('change', updateProgress);
+    updateProgress(); // Initialisation
+});
+\end{lstlisting}
+
+\textbf{Validation serveur également ajoutée} dans \texttt{QuizController.cs} :
+
+\begin{lstlisting}[language=C, caption=Validation serveur]
+for (int i = 0; i < model.Questions.Count; i++)
+{
+    if (string.IsNullOrWhiteSpace(model.Questions[i].SelectedAnswer))
+    {
+        ModelState.AddModelError($"Questions[{i}].SelectedAnswer",
+            "Veuillez sélectionner une réponse.");
+    }
+}
+\end{lstlisting}
+
+\section{Problème 4 : Webhook n8n Timeout}
+
+\subsection{Description du Problème}
+
+L'appel au webhook n8n pouvait prendre plusieurs secondes, bloquant l'affichage des résultats du quiz pour l'utilisateur.
+
+\subsection{Solution}
+
+Implémentation d'un appel non-bloquant avec gestion d'erreur :
+
+\begin{lstlisting}[language=C, caption=Appel webhook non-bloquant]
+try
+{
+    var client = _httpClientFactory.CreateClient("N8nWebhook");
+    
+    var payload = new
+    {
+        Submission = submission,
+        Result = result
+    };
+    
+    var response = await client.PostAsJsonAsync(
+        "https://ilyasadmin.app.n8n.cloud/webhook/quiz-submit",
+        payload,
+        cancellationToken);
+    
+    if (response.IsSuccessStatusCode)
+    {
+        var responseContent = await response.Content
+            .ReadAsStringAsync(cancellationToken);
+        model.WebhookResponse = responseContent;
+        _logger.LogInformation("Webhook success");
+    }
+}
+catch (Exception webhookEx)
+{
+    _logger.LogError(webhookEx, "Erreur webhook");
+    // NE PAS interrompre le flux utilisateur
+}
+\end{lstlisting}
+
+\section{Problème 5 : Sécurité Connection String}
+
+\subsection{Description du Problème}
+
+La connection string était stockée en clair dans \texttt{appsettings.json}, ce qui pose un problème de sécurité en production.
+
+\subsection{Solution (Développement)}
+
+Pour l'instant, nous utilisons \texttt{appsettings.json} pour le développement local.
+
+\textbf{Recommandation pour la production :}
+\begin{itemize}
+    \item Utiliser \texttt{User Secrets} pour le développement
+    \item Utiliser Azure Key Vault pour la production
+    \item Chiffrer avec DPAPI sous Windows
+\end{itemize}
+
+\begin{lstlisting}[language=bash, caption=Utilisation de User Secrets]
+# Initialiser les secrets
+dotnet user-secrets init
+
+# Définir la connection string
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" 
+  "Server=...;Database=...;..."
+\end{lstlisting}
+
+\section{Résumé des Solutions}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{|p{4cm}|p{7cm}|}
+\hline
+\textbf{Problème} & \textbf{Solution} \\
+\hline
+Modèle Evaluation incompatible & Migration pour rendre ManagerId/CompetenceId nullables \\
+\hline
+CSS non chargés & Ajout de UseStaticFiles() dans Program.cs \\
+\hline
+Pas de validation quiz & JavaScript + validation serveur \\
+\hline
+Webhook bloquant & Appel asynchrone non-bloquant avec try/catch \\
+\hline
+Connection string en clair & User Secrets (dev) / Key Vault (prod) \\
+\hline
+\end{tabular}
+\caption{Résumé des problèmes et solutions}
+\end{table}
+
+% ========================
+% CONTENU DES FICHIERS
+% ========================
+\chapter{Extraits de Code Significatifs}
+
+\section{Programme Principal (Program.cs)}
+
+Le fichier \texttt{Program.cs} configure l'ensemble de l'application :
+
+\begin{lstlisting}[language=C, caption=Program.cs - Configuration des services]
+var builder = WebApplication.CreateBuilder(args);
+
+// Services MVC
+builder.Services.AddControllersWithViews();
+
+// Connection string
+var connectionString = builder.Configuration
+    .GetConnectionString("DefaultConnection");
+
+// EF Core + SQL Server
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+// ASP.NET Identity
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+{
+    // Configuration du mot de passe
+    options.Password.RequireDigit = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredLength = 6;
+
+    // Lockout
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    
+    // Email unique
+    options.User.RequireUniqueEmail = true;
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders();
+
+// Services métier
+builder.Services.AddScoped<IEmployeService, EmployeService>();
+builder.Services.AddScoped<IFormationService, FormationService>();
+builder.Services.AddScoped<IEvaluationService, EvaluationService>();
+// ...
+
+// Services Quiz et IA
+builder.Services.AddScoped<IQuestionBankService, QuestionBankService>();
+builder.Services.AddHttpClient<IIAService, IAService>();
+builder.Services.AddHttpClient("N8nWebhook");
+
+var app = builder.Build();
+\end{lstlisting}
+
+\section{Service d'Analyse IA (IAService.cs)}
+
+Le service d'IA analyse les réponses du quiz :
+
+\begin{lstlisting}[language=C, caption=IAService.cs - Analyse locale]
+public async Task<QuizAnalysisResult> AnalyzeAsync(
+    QuizSubmissionRequest submission,
+    CancellationToken cancellationToken = default)
+{
+    try
+    {
+        // Tentative d'appel HTTP à l'API IA
+        var response = await _httpClient.PostAsJsonAsync(
+            "/analyze", submission, cancellationToken);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new HttpRequestException(
+                $"IA API returned {response.StatusCode}");
+        }
+
+        var result = await response.Content
+            .ReadFromJsonAsync<QuizAnalysisResult>(
+                cancellationToken: cancellationToken);
+        
+        return result ?? throw new InvalidOperationException(
+            "IA result was null");
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Erreur API IA, fallback local");
+        return SimulateLocally(submission);
+    }
+}
+
+private QuizAnalysisResult SimulateLocally(
+    QuizSubmissionRequest submission)
+{
+    var allQuestions = _questionBankService.GetAllQuestions();
+
+    // Jointure réponses / questions
+    var joined = from ans in submission.Answers
+                 join q in allQuestions on ans.QuestionId equals q.Id
+                 select new { ans, q };
+
+    int totalQuestions = submission.Answers.Count;
+    int totalCorrect = joined.Count(
+        x => x.ans.SelectedAnswer == x.q.CorrectOptionCode);
+
+    // Calcul par langage
+    var byLang = joined
+        .GroupBy(x => x.q.Language)
+        .Select(g => new LanguageScore
+        {
+            Language = g.Key,
+            Correct = g.Count(
+                x => x.ans.SelectedAnswer == x.q.CorrectOptionCode),
+            Total = g.Count()
+        })
+        .ToList();
+
+    double totalPct = totalQuestions == 0 ? 0 : 
+        (double)totalCorrect / totalQuestions * 100.0;
+
+    // Profiling
+    string profile = totalPct < 40 ? "Junior" :
+                     totalPct < 75 ? "Intermédiaire" :
+                     "Avancé";
+
+    string message = profile switch
+    {
+        "Junior" => "Continuez à pratiquer les fondamentaux.",
+        "Intermédiaire" => "Bon niveau. Renforcez les points faibles.",
+        "Avancé" => "Excellent ! Niveau avancé.",
+        _ => "Profil non déterminé."
+    };
+
+    return new QuizAnalysisResult
+    {
+        TotalCorrect = totalCorrect,
+        TotalQuestions = totalQuestions,
+        TotalPercentage = totalPct,
+        ScoresByLanguage = byLang,
+        Profile = profile,
+        Message = message
+    };
+}
+\end{lstlisting}
+
+\section{Contrôleur Quiz (Extrait)}
+
+Le contrôleur gère le flux du quiz :
+
+\begin{lstlisting}[language=C, caption=QuizController.cs - Submit (extrait)]
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Submit(
+    QuizViewModel model, 
+    CancellationToken cancellationToken)
+{
+    // Validation stricte
+    if (model.Questions == null || model.Questions.Count == 0)
+    {
+        ModelState.AddModelError(string.Empty, 
+            "Aucune question soumise.");
+    }
+    else
+    {
+        for (int i = 0; i < model.Questions.Count; i++)
+        {
+            if (string.IsNullOrWhiteSpace(
+                model.Questions[i].SelectedAnswer))
+            {
+                ModelState.AddModelError(
+                    $"Questions[{i}].SelectedAnswer",
+                    "Réponse requise.");
+            }
+        }
+    }
+
+    if (!ModelState.IsValid)
+    {
+        // Recharger les données pour réafficher la vue
+        // ...
+        return View("Index", model);
+    }
+
+    try
+    {
+        // Préparer la soumission
+        var submission = new QuizSubmissionRequest
+        {
+            UserId = model.UserId ?? "anonymous",
+            Date = DateTime.UtcNow
+        };
+
+        foreach (var q in model.Questions)
+        {
+            submission.Answers.Add(new QuestionAnswerSubmission
+            {
+                QuestionId = q.QuestionId,
+                Language = q.Language,
+                SelectedAnswer = q.SelectedAnswer!
+            });
+        }
+
+        // Analyser via IA
+        var result = await _iaService.AnalyzeAsync(
+            submission, cancellationToken);
+        model.Result = result;
+
+        // Enregistrer en base de données
+        if (model.SelectedEmployeId.HasValue)
+        {
+            var evaluation = new Evaluation
+            {
+                EmployeId = model.SelectedEmployeId.Value,
+                Date = DateTime.Now,
+                Resultat = (int)result.TotalPercentage,
+                QuizTitle = "Quiz General"
+            };
+            _context.Evaluations.Add(evaluation);
+            await _context.SaveChangesAsync(cancellationToken);
+
+            var emp = await _context.Employes
+                .FindAsync(model.SelectedEmployeId.Value);
+            if (emp != null)
+            {
+                ViewBag.Message = 
+                    $"Félicitations {emp.Prenom} {emp.Nom}, " +
+                    $"score de {result.TotalPercentage:F0}% enregistré.";
+            }
+        }
+
+        // Envoyer au webhook n8n (non-bloquant)
+        // ... (code webhook)
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Erreur analyse quiz");
+        ModelState.AddModelError(string.Empty, 
+            "Erreur lors de l'analyse.");
+    }
+
+    return View("Index", model);
+}
+\end{lstlisting}
+
+% ========================
+% FONCTIONNALITÉS
+% ========================
+\chapter{Fonctionnalités Détaillées}
+
+\section{Système de Quiz Technique}
+
+Le système de quiz est l'une des fonctionnalités phares du projet.
+
+\subsection{Caractéristiques}
+
+\begin{itemize}
+    \item \textbf{Banque de 40 questions} réparties équitablement :
+    \begin{itemize}
+        \item 10 questions C\#
+        \item 10 questions Java
+        \item 10 questions C++
+        \item 10 questions JavaScript
+    \end{itemize}
+    \item \textbf{Sélection aléatoire} : 40 questions tirées au hasard à chaque session
+    \item \textbf{Mélange des options} : Les réponses A/B/C/D sont randomisées
+    \item \textbf{Sélection d'employé obligatoire} : Permet de tracer les résultats
+    \item \textbf{Validation stricte} : Côté client (JavaScript) et serveur (C\#)
+    \item \textbf{Analyse IA} : Calcul du score et recommandations
+    \item \textbf{Webhook n8n} : Envoi des données pour automatisation
+    \item \textbf{Sauvegarde automatique} : Résultats stockés en base de données
+\end{itemize}
+
+\subsection{Workflow du Quiz}
+
+\begin{enumerate}
+    \item \textbf{Chargement de la page}
+    \begin{itemize}
+        \item 40 questions aléatoires générées
+        \item Liste des employés chargée depuis la BD
+        \item Bouton submit désactivé par défaut
+    \end{itemize}
+    
+    \item \textbf{Réponse aux questions}
+    \begin{itemize}
+        \item L'utilisateur coche les réponses
+        \item Compteur de progression mis à jour en temps réel
+        \item Bouton activé quand 40/40 réponses cochées
+    \end{itemize}
+    
+    \item \textbf{Soumission du quiz}
+    \begin{itemize}
+        \item Validation côté client (JavaScript)
+        \item Envoi POST au serveur avec anti-forgery token
+        \item Validation côté serveur (C\#)
+    \end{itemize}
+    
+    \item \textbf{Analyse des résultats}
+    \begin{itemize}
+        \item Appel au service IA (local ou API externe)
+        \item Calcul du score global (\%)
+        \item Calcul du score par langage
+        \item Détermination du profil (Junior/Intermédiaire/Avancé)
+    \end{itemize}
+    
+    \item \textbf{Envoi webhook n8n}
+    \begin{itemize}
+        \item Envoi asynchrone (non-bloquant)
+        \item Récupération des recommandations IA
+        \item Parsing du JSON de réponse
+    \end{itemize}
+    
+    \item \textbf{Sauvegarde en base}
+    \begin{itemize}
+        \item Création d'une entité \texttt{Evaluation}
+        \item EmployeId, Score, QuizTitle enregistrés
+        \item Commit en base de données
+    \end{itemize}
+    
+    \item \textbf{Affichage des résultats}
+    \begin{itemize}
+        \item Message de félicitations personnalisé
+        \item Score global et par langage
+        \item Recommandations IA en Markdown (rendu avec marked.js)
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Sécurité du Quiz}
+
+\begin{itemize}
+    \item \textbf{Anti-CSRF} : Token anti-forgery sur le formulaire
+    \item \textbf{Validation double} : Client + Serveur
+    \item \textbf{Intégrité des questions} : Questions stockées côté serveur, pas modifiables par le client
+    \item \textbf{Logging} : Toutes les erreurs sont loggées
+    \item \textbf{Gestion des erreurs} : Webhook en échec n'bloque pas l'utilisateur
+\end{itemize}
+
+\section{Gestion des Employés}
+
+CRUD complet avec recherche, validation et relations.
+
+\subsection{Fonctionnalités}
+
+\begin{itemize}
+    \item Liste paginée (ou complète) des employés
+    \item Recherche par nom, prénom, poste
+    \item Création d'un nouvel employé
+    \item Modification des informations
+    \item Affichage des détails avec inscriptions et évaluations
+    \item Suppression avec confirmation
+\end{itemize}
+
+\section{Gestion des Formations}
+
+\subsection{Fonctionnalités}
+
+\begin{itemize}
+    \item Création de formations avec compétence et formateur associés
+    \item Modification et suppression
+    \item Affichage des inscrits à une formation
+    \item Gestion de la durée (en heures)
+\end{itemize}
+
+\section{Système d'Évaluation}
+
+\subsection{Deux modes d'évaluation}
+
+\begin{enumerate}
+    \item \textbf{Manuel} : Un manager évalue un employé sur une compétence
+    \item \textbf{Automatique} : Via le quiz technique (sans manager ni compétence spécifique)
+\end{enumerate}
+
+% ========================
+% CONCLUSION
+% ========================
+\chapter{Conclusion et Perspectives}
+
+\section{Bilan du Projet}
+
+Le projet \textbf{GestionRH} représente une réalisation technique complète et fonctionnelle qui met en œuvre les meilleures pratiques du développement .NET moderne. L'application offre une solution robuste pour la gestion des ressources humaines avec une innovation notable : le système de quiz technique intelligent.
+
+\subsection{Objectifs Atteints}
+
+\begin{itemize}[label=$\checkmark$]
+    \item Architecture MVC propre et maintenable
+    \item Base de données relationnelle normalisée
+    \item Système d'authentification sécurisé
+    \item CRUD complet pour toutes les entités
+    \item Système de quiz fonctionnel avec IA
+    \item Migrations Entity Framework Core maîtrisées
+    \item Intégration webhook pour automatisation
+    \item Interface responsive et moderne
+\end{itemize}
+
+\subsection{Compétences Développées}
+
+Ce projet nous a permis de développer des compétences essentielles :
+
+\begin{itemize}
+    \item Maîtrise de l'écosystème .NET (ASP.NET Core, EF Core, Identity)
+    \item Architecture logicielle (MVC, Repository Pattern, Dependency Injection)
+    \item Gestion de base de données (SQL Server, Migrations, Relations)
+    \item Développement Full-Stack (Backend C\# + Frontend Razor/JavaScript)
+    \item Debugging et résolution de problèmes techniques
+    \item Gestion de projet et travail en équipe
+\end{itemize}
+
+\section{Limites Actuelles}
+
+Malgré la complétude fonctionnelle, certaines limitations subsistent :
+
+\begin{itemize}
+    \item \textbf{Absence de tests} : Aucun test unitaire ou d'intégration
+    \item \textbf{Documentation limitée} : Pas de README complet
+    \item \textbf{Performance} : Pas d'optimisation avancée (cache, index DB)
+    \item \textbf{Logging basique} : Pas de logging structuré (Serilog)
+    \item \textbf{Internationalisation} : Application en français uniquement
+\end{itemize}
+
+\section{Perspectives d'Évolution}
+
+\subsection{Court Terme (1-2 mois)}
+
+\begin{enumerate}
+    \item \textbf{Tests Automatisés}
+    \begin{itemize}
+        \item Tests unitaires avec xUnit
+        \item Tests d'intégration pour EF Core
+        \item Couverture de code \textgreater 80\%
+    \end{itemize}
+    
+    \item \textbf{Documentation}
+    \begin{itemize}
+        \item README.md complet avec screenshots
+        \item Guide d'installation
+        \item Documentation API (Swagger)
+    \end{itemize}
+    
+    \item \textbf{Logging Avancé}
+    \begin{itemize}
+        \item Implémentation de Serilog
+        \item Logs structurés vers fichiers et console
+        \item Monitoring des erreurs
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Moyen Terme (3-6 mois)}
+
+\begin{enumerate}
+    \item \textbf{Dashboard Analytics}
+    \begin{itemize}
+        \item Graphiques de performance des employés
+        \item Statistiques de formation
+        \item Visualisation des résultats de quiz
+    \end{itemize}
+    
+    \item \textbf{API REST}
+    \begin{itemize}
+        \item Exposer les données via Web API
+        \item Documentation Swagger/OpenAPI
+        \item Authentification JWT
+    \end{itemize}
+    
+    \item \textbf{Notifications}
+    \begin{itemize}
+        \item Email automatiques (formations, évaluations)
+        \item Notifications temps réel avec SignalR
+        \item Rappels personnalisés
+    \end{itemize}
+    
+    \item \textbf{Gestion de Documents}
+    \begin{itemize}
+        \item Upload de CV et certificats
+        \item Stockage sécurisé (Azure Blob ou local)
+        \item Prévisualisation de documents
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Long Terme (6-12 mois)}
+
+\begin{enumerate}
+    \item \textbf{IA Avancée}
+    \begin{itemize}
+        \item Génération automatique de questions via LLM
+        \item Recommandations personnalisées de formation
+        \item Analyse prédictive de performance
+    \end{itemize}
+    
+    \item \textbf{Application Mobile}
+    \begin{itemize}
+        \item Version mobile avec .NET MAUI
+        \item Quiz disponible sur smartphone
+        \item Synchronisation offline
+    \end{itemize}
+    
+    \item \textbf{Multi-tenant}
+    \begin{itemize}
+        \item Support de plusieurs entreprises
+        \item Isolation des données par tenant
+        \item Configuration personnalisée
+    \end{itemize}
+\end{enumerate}
+
+\section{Apport Pédagogique}
+
+Ce projet a été une expérience d'apprentissage extrêmement enrichissante. Il nous a permis de :
+
+\begin{itemize}
+    \item Appliquer concrètement les enseignements théoriques
+    \item Comprendre l'importance de l'architecture logicielle
+    \item Découvrir les défis du développement web moderne
+    \item Apprendre à déboguer efficacement
+    \item Travailler en équipe sur un projet complexe
+    \item Gérer un projet de A à Z (conception, développement, documentation)
+\end{itemize}
+
+\section{Mot de la Fin}
+
+Le projet \textbf{GestionRH} constitue une base solide pour une application professionnelle de gestion des ressources humaines. Il démontre notre maîtrise des technologies .NET et notre capacité à concevoir des solutions complètes et fonctionnelles.
+
+Nous sommes fiers du résultat obtenu et reconnaissants envers l'EMSI et notre professeur de .NET pour leur accompagnement tout au long de ce projet.
+
+\vspace{1cm}
+
+\begin{center}
+\textit{« Learn by doing » --- La meilleure façon d'apprendre est de pratiquer.}
+\end{center}
+
+\vfill
+
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[0.3cm]
+\textbf{Rapport réalisé par}\\
+\textbf{HAJJI ILYAS \& OKBA ZINEB}\\
+Groupe G12 4IIR\\
+École Marocaine des Sciences de l'Ingénieur (EMSI)\\
+Décembre 2025
+\end{center}
+
+\end{document}
